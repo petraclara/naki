@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/*
+  NAKI design tokens
+  Deep earth green + warm amber accents on a warm off-white base.
+  Sophisticated, business-focused — not SaaS/crypto template aesthetics.
+*/
+
+:root {
+  /* Brand */
+  --naki-green: #1a3c34;
+  --naki-green-dark: #122b25;
+  --naki-green-muted: #2d5a4e;
+  --naki-amber: #b86f20;
+  --naki-amber-hover: #9a5c18;
+
+  /* Surfaces */
+  --background: #f7f5f1;
+  --foreground: #1c1917;
+  /* Darkened for WCAG-friendly body/muted contrast on warm background */
+  --muted: #5c574f;
+  --muted-background: #efece6;
+  --border: #e0dbd2;
+  --card: #ffffff;
+  --ring: #1a3c34;
+
+  /* Semantic */
+  --success: #2d6a4f;
+  --error: #b42318;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-background: var(--muted-background);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-ring: var(--ring);
+
+  --color-naki-green: var(--naki-green);
+  --color-naki-green-dark: var(--naki-green-dark);
+  --color-naki-green-muted: var(--naki-green-muted);
+  --color-naki-amber: var(--naki-amber);
+  --color-naki-amber-hover: var(--naki-amber-hover);
+
+  --color-success: var(--success);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-fraunces);
+
+  --shadow-soft: 0 1px 2px rgb(28 25 23 / 0.04), 0 8px 24px rgb(28 25 23 / 0.06);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--naki-green-dark);
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--naki-green) 18%, white);
+    color: var(--naki-green-dark);
+  }
+
+  img,
+  svg {
+    max-width: 100%;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .pb-safe-mobile-cta {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (min-width: 1024px) {
+    .pb-safe-mobile-cta {
+      padding-bottom: 0;
+    }
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
